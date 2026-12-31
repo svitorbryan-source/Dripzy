@@ -6412,6 +6412,7 @@ html:has(.dz-login),body:has(.dz-login),#app:has(.dz-login){background:#111114!i
 @media(min-width:680px){.dz-page-wrap{padding-right:28px!important;padding-left:28px!important}.dz-page-topbar{margin-right:-28px!important;margin-left:-28px!important;padding-right:28px!important;padding-left:28px!important}.dz-feat-grid,.dz-devs-grid{gap:14px!important}}
 @media(max-width:420px){.dz-page-wrap{padding-right:16px!important;padding-left:16px!important}.dz-page-topbar{margin-right:-16px!important;margin-left:-16px!important;padding-right:16px!important;padding-left:16px!important}.dz-card{padding:17px!important}.dz-jump-pill{padding:0 10px!important;font-size:.69rem!important}}
 </style>
+<link rel="stylesheet" href="/dripzy-storefront.css">
 </head>
 <body><main id="app"><div class="shell" id="shell"></div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
@@ -8515,8 +8516,8 @@ document.addEventListener('visibilitychange',()=>{document.documentElement.class
 window.addEventListener('popstate',renderDripzyRoute);
 if(location.hash==='#home'&&location.pathname==='/'){history.replaceState({dripzy:true},'','/home');}
 </script>
+<script src="/dripzy-storefront.js"></script>
 <script src="/models.js"></script>
-
 
 
 
