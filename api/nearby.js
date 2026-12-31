@@ -4,8 +4,8 @@ const WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS = 6;
 const CACHE_TTL_MS = 30 * 60 * 1000;
 const MIN_OVERPASS_INTERVAL_MS = 1200;
-const windows = globalThis.__ligoNearbyWindows || (globalThis.__ligoNearbyWindows = new Map());
-const cache = globalThis.__ligoNearbyCache || (globalThis.__ligoNearbyCache = new Map());
+const windows = globalThis.__dripzyNearbyWindows || (globalThis.__dripzyNearbyWindows = new Map());
+const cache = globalThis.__dripzyNearbyCache || (globalThis.__dripzyNearbyCache = new Map());
 const SUPPORTED_UFS = new Set("AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" "));
 
 function send(res, status, body) {
@@ -108,7 +108,7 @@ module.exports = async function handler(req, res) {
     return send(res, 400, { error: "LOCATION_STATE_MISMATCH" });
   }
 
-  const lastRequestAt = globalThis.__ligoNearbyLastOverpassAt || 0;
+  const lastRequestAt = globalThis.__dripzyNearbyLastOverpassAt || 0;
   const sinceLastRequest = Date.now() - lastRequestAt;
   if (sinceLastRequest < MIN_OVERPASS_INTERVAL_MS) {
     return send(res, 429, { error: "NEARBY_PLEASE_WAIT", retryAfterSeconds: Math.ceil((MIN_OVERPASS_INTERVAL_MS - sinceLastRequest) / 1000) });
@@ -128,7 +128,7 @@ module.exports = async function handler(req, res) {
     "out center tags 80;"
   ].join("");
 
-  globalThis.__ligoNearbyLastOverpassAt = Date.now();
+  globalThis.__dripzyNearbyLastOverpassAt = Date.now();
   const overpassTimeout = timeoutSignal(23000);
   let placesResponse;
   try {
@@ -136,7 +136,7 @@ module.exports = async function handler(req, res) {
       method: "POST",
       headers: {
         "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
-        "User-Agent": "Ligo/1.0 (+https://github.com/svitorbryan-source/Codezy)",
+        "User-Agent": "Dripzy/1.0 (+https://github.com/svitorbryan-source/Dripzy)",
         Accept: "application/json"
       },
       body: "data=" + encodeURIComponent(query),

@@ -1,4 +1,4 @@
-/* Ligo — 12 novos modelos + 20 sites completos e interativos */
+/* Dripzy — 12 novos modelos + 20 sites completos e interativos */
 (function(){
 'use strict';
 
@@ -24,7 +24,7 @@ function fmtBRL(n){
 }
 
 /* 12 novos modelos — 3 por categoria (mantendo os 8 existentes em index.html = 20 no total) */
-window.LIGO_EXTRA_TEMPLATES=[
+window.DRIPZY_EXTRA_TEMPLATES=[
   // Lojas (3 novos)
   {id:'roupa-urbana',name:'Loja de Roupa Urbana',category:'Lojas',desc:'Vitrine streetwear com coleções, tamanhos e sacola.',image:'/public/templates/roupa-urbana.jpg',accent:'#f97316',sections:['Capa urbana com coleção em destaque','Produtos com preço, tamanhos e botão Comprar','Sacola interativa com cálculo automático']},
   {id:'cosmeticos-glow',name:'Loja de Cosméticos Glow',category:'Lojas',desc:'Beleza e skincare em visual luminoso e delicado.',image:'/public/templates/cosmeticos-glow.jpg',accent:'#ec4899',sections:['Apresentação editorial da linha de cuidados','Produtos com benefícios, preços e sacola','Seção de rotina diária e contato rápido']},
@@ -44,7 +44,7 @@ window.LIGO_EXTRA_TEMPLATES=[
 ];
 
 /* 20 sites completos — identidade, menu, itens, preços, textos e ações próprios */
-window.LIGO_SITE_SPECS={
+window.DRIPZY_SITE_SPECS={
   'sole-studio':{
     mode:'light',layout:'product',kind:'store',
     brand:'Sole Studio',
@@ -488,11 +488,11 @@ window.LIGO_SITE_SPECS={
 };
 
 /* Constrói o site completo e interativo (HTML standalone para iframe srcdoc) */
-window.buildLigoSiteHTML=function(model,custom){
-  const spec=window.LIGO_SITE_SPECS[model.id]||window.LIGO_SITE_SPECS['sole-studio'];
+window.buildDripzySiteHTML=function(model,custom){
+  const spec=window.DRIPZY_SITE_SPECS[model.id]||window.DRIPZY_SITE_SPECS['sole-studio'];
   const c=custom||{};
   const origin=typeof location!=='undefined'?location.origin:'';
-  const brand=String(c.name||spec.brand||model.name||'Ligo').trim();
+  const brand=String(c.name||spec.brand||model.name||'Seu negócio').trim();
   const headline=String(c.headline||spec.headline||'').trim();
   const subtitle=String(c.subtitle||spec.subtitle||'').trim();
   const storyText=String(c.about||spec.storyText||'').trim();

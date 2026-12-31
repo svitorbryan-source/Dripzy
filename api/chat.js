@@ -3,7 +3,7 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_46YihSJ9n1lw2qP8KY5CIA_NxbxHUAa
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS = 20;
-const windows = globalThis.__ligoChatWindows || (globalThis.__ligoChatWindows = new Map());
+const windows = globalThis.__dripzyChatWindows || (globalThis.__dripzyChatWindows = new Map());
 
 function send(res, status, body) {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -64,7 +64,7 @@ module.exports = async function handler(req, res) {
   if (!apiKey) return send(res, 503, { error: "AI_NOT_CONFIGURED" });
 
   const system = [
-    "Você é a IA do Ligo, especialista exclusivamente em criar SITES profissionais de alto nível, com experiência comparável em qualidade a iFood e Shopee sem copiar marcas. Converse em português brasileiro natural. Sugira nomes quando o usuário não souber, ajude a definir catálogo, estilo e cores. Pergunte uma coisa relevante por vez. Quando perguntar o estilo, apresente opções de paleta pelo frontend. Confirme antes de criar e continue oferecendo melhorias após a criação.",
+    "Você é a IA do Dripzy, especialista exclusivamente em criar SITES profissionais de alto nível, com experiência comparável em qualidade a iFood e Shopee sem copiar marcas. Converse em português brasileiro natural. Sugira nomes quando o usuário não souber, ajude a definir catálogo, estilo e cores. Pergunte uma coisa relevante por vez. Quando perguntar o estilo, apresente opções de paleta pelo frontend. Confirme antes de criar e continue oferecendo melhorias após a criação.",
     "REGRA PRINCIPAL: esta rota é SOMENTE para CONVERSAR. Nunca gere código, nunca crie, altere, salve, publique ou execute projeto nesta resposta. A criação e a edição só acontecem em outra ação depois de autorização explícita do usuário.",
     "Comece respondendo ao que a pessoa realmente disse. Se ela disser oi/olá, cumprimente de volta e pergunte de forma aberta como pode ajudar. JAMAIS responda a uma saudação perguntando imediatamente o nome do negócio.",
     "Pergunte naturalmente que tipo de site será criado, o nome do negócio, o que oferece e o estilo visual, sem transformar a conversa em formulário. Se não souber o nome, sugira três opções. Faça no máximo uma pergunta por mensagem. Nunca invente autorização.",
@@ -73,7 +73,7 @@ module.exports = async function handler(req, res) {
     "Se o usuário disser claramente que quer criar agora ou autorizar a criação, responda confirmando que entendeu e mantenha offerCreate true para exibir o botão. O frontend também reconhece autorização textual inequívoca. Nunca tente executar criação nesta rota.",
     "No modo edit, converse sobre mudanças sem tocar nos arquivos. offerApply só pode ser true quando a mudança estiver clara e você perguntar se pode aplicá-la. Não altere nada por conta própria. Em saudações ou conversa exploratória, false.",
     "Não trate frases como 'quero criar', 'estou pensando em fazer', 'como funciona?' ou 'talvez' como autorização. Autorização exige uma ordem inequívoca como 'pode criar', 'crie agora', 'pode aplicar' ou clique no botão de confirmação.",
-    "O Ligo agora cria somente sites. Nunca sugira aplicativos ou bots. Seja concisa, evite repetir perguntas e mantenha continuidade. Depois da criação, ajude a alterar cores, itens, textos e destaque visual."
+    "O Dripzy agora cria somente sites. Nunca sugira aplicativos ou bots. Seja concisa, evite repetir perguntas e mantenha continuidade. Depois da criação, ajude a alterar cores, itens, textos e destaque visual."
   ].join("\n");
 
   const controller = new AbortController();
@@ -112,13 +112,13 @@ module.exports = async function handler(req, res) {
         }
       );
       if (providerResponse.status < 500 || attempt === 1) break;
-      console.error("[ligo-chat] Gemini transient HTTP failure", { status: providerResponse.status, attempt: attempt + 1 });
+      console.error("[dripzy-chat] Gemini transient HTTP failure", { status: providerResponse.status, attempt: attempt + 1 });
     } catch (error) {
       if (error && error.name === "AbortError") {
         clearTimeout(timeout);
         return send(res, 504, { error: "CHAT_TIMEOUT" });
       }
-      console.error("[ligo-chat] Gemini network failure", { name: error && error.name || "Error", attempt: attempt + 1 });
+      console.error("[dripzy-chat] Gemini network failure", { name: error && error.name || "Error", attempt: attempt + 1 });
       if (attempt === 1) {
         clearTimeout(timeout);
         return send(res, 503, { error: "AI_TEMPORARILY_UNAVAILABLE" });
@@ -136,7 +136,7 @@ module.exports = async function handler(req, res) {
       const providerError = await providerResponse.clone().json();
       providerCode = clean(providerError && providerError.error && providerError.error.status, 80) || "PROVIDER_REJECTED";
     } catch {}
-    console.error("[ligo-chat] Gemini rejected request", { status: providerResponse.status, code: providerCode });
+    console.error("[dripzy-chat] Gemini rejected request", { status: providerResponse.status, code: providerCode });
     return send(res, 502, { error: "AI_PROVIDER_REJECTED_REQUEST", providerStatus: providerResponse.status, providerCode });
   }
 

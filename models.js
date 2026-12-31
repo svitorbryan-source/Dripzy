@@ -1,29 +1,29 @@
 (() => {
   function safeNav(active) {
-    if (typeof window.ligoGlassNav === 'function') return window.ligoGlassNav(active);
+    if (typeof window.dripzyGlassNav === 'function') return window.dripzyGlassNav(active);
     return '';
   }
 
-  ligoNav = function (active) {
+  dripzyNav = function (active) {
     return safeNav(active);
   };
 
-  const previousRoute = renderLigoRoute;
-  renderLigoRoute = async function () {
+  const previousRoute = renderDripzyRoute;
+  renderDripzyRoute = async function () {
     const path = location.pathname.replace(/\/+$/, '') || '/';
     if (['/looks', '/explorar', '/avisos', '/inspiracoes', '/favoritos'].includes(path)) {
-      history.replaceState({ ligo: true }, '', '/home');
+      history.replaceState({ dripzy: true }, '', '/home');
       return previousRoute();
     }
     if (['/modelos', '/criar'].includes(path)) {
-      if (!window.ligoSupabase) {
+      if (!window.dripzySupabase) {
         history.replaceState({ codezy: true }, '', '/');
         renderLogin('login');
         return;
       }
       let session = null;
       try {
-        const res = await window.ligoSupabase.auth.getSession();
+        const res = await window.dripzySupabase.auth.getSession();
         if (res.error) throw res.error;
         session = res.data?.session || null;
       } catch {
@@ -54,5 +54,5 @@
     return previousRoute();
   };
 
-  renderLigoRoute();
+  renderDripzyRoute();
 })();
