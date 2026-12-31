@@ -6334,6 +6334,45 @@ html:has(.dz-login),body:has(.dz-login),#app:has(.dz-login){background:#08070b!i
 .dz-login .dz-lang-toggle{border-color:rgba(255,255,255,.18)!important;background:rgba(20,16,24,.72)!important}
 @media(max-width:380px){.dripzy-login-emblem{width:48px;height:48px}.dripzy-wordmark{font-size:24px!important}}
 @media(prefers-reduced-motion:reduce){.dz-sp-brand-stack,.dz-sp-logo-card{animation:none!important}}
+/* Intro: logo first, then a compact left-side lockup; no coin layer. */
+#cz-splash.dz-splash{background:#09090b!important}
+.dz-sp-rain,.dz-sp-veil{display:none!important}
+.dz-sp-brand-stack{position:relative;display:block;width:min(360px,calc(100vw - 40px));height:220px;animation:none!important}
+.dz-sp-logo-card{position:absolute;top:50%;left:50%;width:clamp(184px,52vw,244px);aspect-ratio:1;padding:14px;transform:translate(-50%,-50%);animation:dripzyLogoIntro 1.2s .08s cubic-bezier(.2,.75,.25,1) both;will-change:left,width,transform,opacity}
+.dz-sp-wordmark{position:absolute;top:50%;left:calc(50% - 10px);width:calc(50% - 6px);text-align:left;opacity:0;transform:translate(12px,-50%);font-size:clamp(1.45rem,6.4vw,2rem)!important;letter-spacing:.06em!important;text-indent:0!important;animation:dripzyNameIntro .42s .78s cubic-bezier(.2,.75,.25,1) both;will-change:opacity,transform}
+@keyframes dripzyLogoIntro{0%{opacity:0;left:50%;width:clamp(184px,52vw,244px);transform:translate(-50%,-50%) scale(.86)}24%{opacity:1;left:50%;width:clamp(184px,52vw,244px);transform:translate(-50%,-50%) scale(1)}100%{opacity:1;left:calc(50% - 126px);width:68px;transform:translate(0,-50%) scale(1)}}
+@keyframes dripzyNameIntro{to{opacity:1;transform:translate(0,-50%)}}
+/* Login: quiet charcoal surfaces, no halo, no badge or pill around the language toggle. */
+.dz-login{--ligo-header-height:154px!important;background:#111114!important;color:#f5f5f6!important}
+html:has(.dz-login),body:has(.dz-login),#app:has(.dz-login){background:#111114!important;color:#f5f5f6!important}
+#app:has(.dz-login):before,#app:has(.dz-login):after{display:none!important}
+.dz-login-scroll{background:#111114!important}
+.ligo-login-header{height:var(--ligo-header-height)!important;padding:calc(env(safe-area-inset-top) + 54px) 24px 18px!important;clip-path:none!important;-webkit-clip-path:none!important;background:#111114!important;border-bottom:1px solid #242428}
+.ligo-header-lockup{justify-content:center!important;gap:0!important}
+.dripzy-wordmark{font-size:29px!important;letter-spacing:.1em!important;text-indent:.1em!important;background:linear-gradient(180deg,#fff 0%,#e2e2e5 58%,#a1a1a8 100%)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+.dz-login-inner{margin-top:calc(var(--ligo-header-height) + 22px)!important;gap:16px!important}
+.ligo-form-heading h1{color:#f5f5f6!important}.ligo-form-heading p{color:#96969e!important}
+.dz-label{color:#d2d2d6!important}.dz-forgot{color:#c8a4d8!important}.dz-forgot:hover{color:#f0d8fa!important}
+.dz-input-wrap{background:#19191d!important;border-color:#2d2d33!important}
+.dz-input-wrap:hover{border-color:#414149!important}
+.dz-input-wrap.is-focused{border-color:#ad78bc!important;background:#1b1a20!important;box-shadow:0 0 0 3px rgba(173,120,188,.12)!important}
+.dz-input-wrap input{color:#fff!important}.dz-input-wrap input::placeholder{color:#777780!important}
+.dz-eye{color:#9999a2!important}.dz-eye:hover{color:#fff!important;background:#25252a!important}
+.dz-submit{border:0!important;background:linear-gradient(105deg,#c85292 0%,#8d62b2 100%)!important;color:#fff!important;box-shadow:0 7px 18px rgba(121,74,145,.16)!important;letter-spacing:.025em!important}
+.dz-submit:hover{filter:brightness(1.05);box-shadow:0 8px 22px rgba(121,74,145,.22)!important}
+.ligo-social-divider{color:#777780!important}.ligo-social-divider::before,.ligo-social-divider::after{background:#2b2b30!important}
+.ligo-social-btn{background:#19191d!important;border-color:#303036!important;color:#fff!important;box-shadow:none!important}
+.ligo-social-btn:hover{background:#222228!important;border-color:#4a4350!important;box-shadow:none!important}
+.ligo-social-btn:focus-visible{outline:2px solid #ad78bc!important}
+.dz-switch-row{color:#96969e!important}.dz-create-link{color:#d7b5e3!important}.dz-create-link:hover{color:#fff!important}
+.dz-footer{color:#74747d!important}.dz-footer a{color:#8c8c95!important}.dz-footer a:hover{color:#fff!important}
+.dz-login .notice{border-color:#33333a!important;background:#19191d!important;color:#e2e2e5!important}
+.dz-login .dz-lang-toggle{height:auto!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.dz-login .dz-lang-btn{min-width:22px!important;height:26px!important;padding:0 3px!important;border-radius:0!important;background:transparent!important;color:#7e7e87!important}
+.dz-login .dz-lang-btn.is-active{background:transparent!important;color:#f5f5f6!important;box-shadow:inset 0 -1px #ad78bc!important}
+.dz-login .dz-lang-sep{background:#45454c!important}
+@media(max-width:380px){.dz-sp-brand-stack{width:calc(100vw - 32px)}.dz-sp-logo-card{width:60px}.dz-sp-wordmark{font-size:1.45rem!important}.dz-login{--ligo-header-height:142px!important}.ligo-login-header{padding-top:calc(env(safe-area-inset-top) + 50px)!important}.dz-login-inner{margin-top:calc(var(--ligo-header-height) + 18px)!important}}
+@media(prefers-reduced-motion:reduce){.dz-sp-brand-stack{animation:none!important}.dz-sp-logo-card{animation:none!important;left:calc(50% - 126px)!important;width:68px!important;transform:translate(0,-50%)!important;opacity:1!important}.dz-sp-wordmark{animation:none!important;left:calc(50% - 10px)!important;opacity:1!important;transform:translate(0,-50%)!important}}
 </style>
 </head>
 <body><main id="app"><div class="shell" id="shell"></div></main>
@@ -6839,7 +6878,7 @@ shell.innerHTML='<section class="dz-login'+(document.getElementById('cz-splash')
 '<button type="button" class="dz-lang-btn'+(lang==='pt'?' is-active':'')+'" data-dz-lang="pt" aria-pressed="'+(lang==='pt')+'">PT</button>'+
 '</div></div>'+
 '<header class="ligo-login-header">'+
-'<div class="ligo-header-lockup"><img class="dripzy-login-emblem" src="/public/dripzy-user-logo.png" alt=""><span class="ligo-wordmark dripzy-wordmark">DRIPZY</span></div>'+
+'<div class="ligo-header-lockup"><span class="ligo-wordmark dripzy-wordmark">DRIPZY</span></div>'+
 '</header>'+
 '<div class="dz-login-inner">'+
 '<div class="ligo-form-heading"><h1>'+(signup?dzT('formSignup'):dzT('formLogin'))+'</h1><p>'+dzT(signup?'formHintSignup':'formHintLogin')+'</p></div>'+
@@ -8336,9 +8375,6 @@ el.className='cz-splash dz-splash ligo-splash';
 el.setAttribute('aria-label','DRIPZY');
 el.setAttribute('role','region');
 el.innerHTML=
-'<div class="dz-sp-rain" aria-hidden="true">'+
-Array.from({length:28},(_,i)=>'<img class="dz-sp-rain-coin" src="/public/dripzy-coin.webp" alt="" style="--x:'+((i*29)%100)+'%;--delay:-'+((i%8)*.34).toFixed(2)+'s;--duration:'+(3.2+(i%5)*.45).toFixed(2)+'s;--size:'+(26+(i%4)*9)+'px;--drift:'+((i%9)-4)*18+'px">').join('')+
-'</div><div class="dz-sp-veil" aria-hidden="true"></div>'+
 '<div class="dz-sp-inner"><div class="dz-sp-brand-stack"><div class="dz-sp-logo-card"><img class="dz-sp-logo-image" src="/public/dripzy-user-logo.png" alt=""></div><h1 class="dz-sp-wordmark">DRIPZY</h1></div></div>';
 document.body.appendChild(el);
 }
