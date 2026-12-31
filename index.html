@@ -6377,7 +6377,7 @@ html:has(.dz-login),body:has(.dz-login),#app:has(.dz-login){background:#111114!i
 .dz-login-scroll{justify-content:flex-start!important;padding-top:max(18px,env(safe-area-inset-top))!important}
 .dripzy-login-header{position:relative!important;top:auto!important;left:auto!important;right:auto!important;width:100%!important;height:auto!important;padding:20px 0 0!important;overflow:visible!important;background:transparent!important;border:0!important}
 .dripzy-header-lockup{justify-content:center!important}
-.dz-login-inner{width:100%!important;max-width:400px!important;margin:20px 0 0!important;padding:18px!important;gap:0!important;border:1px solid #2a2a30!important;border-radius:20px!important;background:linear-gradient(145deg,#19191d 0%,#151518 100%)!important;box-shadow:0 14px 34px rgba(0,0,0,.22)!important}
+.dz-login-inner{width:100%!important;max-width:400px!important;margin:auto!important;padding:0!important;gap:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 .dz-login-inner .dripzy-form-heading{display:none!important}
 .dz-login-inner .dz-form{width:100%!important;gap:13px!important}
 .dz-consent-note{margin:0!important;color:#85858e!important;font-size:11px!important;line-height:1.45!important;text-align:center!important}
@@ -6385,7 +6385,7 @@ html:has(.dz-login),body:has(.dz-login),#app:has(.dz-login){background:#111114!i
 @media(max-width:380px){.dripzy-login-header{padding-top:18px!important}.dz-login-inner{margin-top:16px!important;padding:16px!important}}
 
 .dz-login-scroll{align-items:center!important}
-.dz-login-inner{align-self:center!important;margin:20px auto 0!important;background:#17171c!important;background-image:none!important;border-color:#38383f!important;box-shadow:0 18px 42px rgba(0,0,0,.34),0 1px 0 rgba(255,255,255,.035) inset!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;opacity:1!important}
+.dz-login-inner{align-self:center!important;margin:auto!important;padding:0!important;background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;opacity:1!important}
 .dz-page{background:#f6f6f8!important;color:#17171b!important}
 .dz-page-bg{background-size:120px 120px!important;opacity:.025!important}
 .dz-page-veil{background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(246,246,248,.92) 40%,#f6f6f8 100%)!important}
@@ -6573,6 +6573,30 @@ cards:[
 ],contact:true}
 ]
 }
+if(!isPrivacy&&pt){
+t.aria='Termos de Uso - Dripzy';
+t.title='Termos de Uso - Dripzy';
+t.intro='Ao usar o Dripzy, você concorda com estes termos:';
+t.jTerms='Aplicativo';t.jStores='Compras';t.jAccount='Conta';t.jContact='Atualizações';
+t.cards=[
+{id:'legal-terms',key:'terms',icon:docIcon,tag:'Uso do Dripzy',title:'Aplicativo e disponibilidade',items:[
+{n:'1',text:'O Dripzy é um aplicativo para montar looks e encontrar produtos em lojas oficiais.'},
+{n:'2',text:'Os preços, tamanhos e disponibilidade dos produtos podem mudar nas lojas oficiais, sem aviso prévio.'}
+]},
+{id:'legal-stores',key:'stores',icon:shieldIcon,tag:'Compras e marcas',title:'Lojas oficiais',items:[
+{n:'3',text:'O Dripzy não realiza vendas, não recebe pagamentos e não faz entregas. Toda compra é feita diretamente na loja oficial da marca.'},
+{n:'4',text:'As marcas, nomes e logos exibidos pertencem aos seus respectivos donos.'}
+]},
+{id:'legal-account',key:'account',icon:dbIcon,tag:'Responsabilidade',title:'Conta e uso do aplicativo',items:[
+{n:'5',text:'Você é responsável pelas informações que colocar na sua conta, como e-mail e senha.'},
+{n:'6',text:'Não é permitido usar o aplicativo para práticas ilegais ou para tentar prejudicar o funcionamento do app.'}
+]},
+{id:'legal-contact',key:'updates',icon:bellIcon,tag:'Atualizações',title:'Atualizações e aceite',items:[
+{n:'7',text:'Podemos atualizar estes termos quando necessário. A versão mais atual vai estar sempre dentro do aplicativo.'},
+{n:'8',text:'Ao continuar usando o Dripzy, você concorda com estes termos.'}
+]}
+];
+}
 shell.innerHTML='<section class="dz-page dz-legal" id="dz-legal-scroller" data-lang="'+lang+'" aria-label="'+t.aria+'">'+
 '<div class="dz-scroll-progress" aria-hidden="true"><span id="dz-legal-progress-fill"></span></div>'+
 '<div class="dz-page-bg" aria-hidden="true"></div>'+
@@ -6696,26 +6720,26 @@ hz:{name:'hz',role:'Developer',photo:'/public/avatars/hz.jpg',posClass:'cz-pos-h
 bia:{name:'Bia',role:'Developer',photo:'/public/avatars/bia.jpg',posClass:'cz-pos-bia',bio:'Contributes to Dripzy’s development, shaping the app’s visual experience and navigation.',tags:['App visuals','Experience','Navigation']}
 };
 const t=pt?{
-aria:'Sobre o Dripzy',back:'Voltar',sub:'Ferramentas em evolução para a presença digital de empresas.',
+aria:'Sobre - Dripzy',back:'Voltar',sub:'O Dripzy é um aplicativo para você montar o seu look completo.',
 ctaModels:'Acessar o app',ctaHome:'Voltar ao início',
-whatTitle:'Sobre o Dripzy',
+whatTitle:'Sobre - Dripzy',
 whatParagraphs:[
-'O Dripzy reúne ferramentas para descobrir empresas e criar prévias de sites, com o objetivo de facilitar o primeiro passo da presença digital.',
-'As informações usadas na descoberta podem vir de fontes públicas e estar incompletas ou desatualizadas. Confira os dados antes de utilizá-los.',
-'Mensagens de abordagem são rascunhos editáveis. O aplicativo não envia mensagens automaticamente.',
-'Prévias de sites servem como ponto de partida. Revise conteúdo, dados, imagens e permissões antes de compartilhar ou publicar.',
-'Atualmente, o uso do aplicativo é gratuito.'
+'Você escolhe camiseta, calça, tênis, boné e jaqueta, monta a combinação do seu jeito e salva nos seus favoritos.',
+'O Dripzy mostra os produtos de várias marcas, como Nike, Adidas, Puma, Vans e New Balance.',
+'Quando você gostar de uma peça, você pode ver onde encontrar e ser direcionado para a loja oficial da marca para comprar.',
+'O Dripzy não vende os produtos. As compras são feitas diretamente nas lojas oficiais.',
+'Nosso objetivo é te ajudar a montar o look que combina com você, de forma rápida e fácil.'
 ],
-whatCallout:'A descoberta de empresas e os rascunhos de contato ainda estão em desenvolvimento. Recursos e resultados podem mudar e não substituem a verificação independente.',
-whatClosing:'A proposta é tornar a criação de uma presença digital mais simples e acessível.',
-brands:['Busca de empresas','Rascunhos','Prévia de site'],
+whatCallout:'',
+whatClosing:'',
+brands:[],
 howTitle:'Etapas da experiência',
 featTitle:'Recursos do aplicativo',
 devsTitle:'Desenvolvedores',
 viewProfile:'Ver perfil',
 photoAlt:'Foto de ',
 loginNotice:'Entre na sua conta para usar o Dripzy.',
-footer:'DRIPZY • Descoberta e prévias de sites',
+footer:'DRIPZY',
 steps:[
 {n:'01',title:'Descubra oportunidades',desc:'Identifique empresas que podem não ter um site, com base nas informações disponíveis.'},
 {n:'02',title:'Revise a abordagem',desc:'Edite o rascunho e decida se e como deseja entrar em contato.'},
@@ -6767,29 +6791,7 @@ try{const {data:{session}}=dripzySupabase?await dripzySupabase.auth.getSession()
 history.replaceState({dripzy:true},'','/');
 renderLogin(previousMode||'login');
 };
-shell.innerHTML='<section class="dz-page dz-about" id="dz-about-scroller" data-lang="'+lang+'" aria-label="'+t.aria+'">'+
-'<div class="dz-page-bg" aria-hidden="true"></div>'+
-'<div class="dz-page-veil" aria-hidden="true"></div>'+
-'<div class="dz-page-wrap">'+
-'<header class="dz-page-topbar dz-page-anim" style="--dz-d:0s">'+
-'<button class="dz-back-btn" id="about-back" type="button" aria-label="'+t.back+'">'+backArrow+'<span>'+t.back+'</span></button>'+
-dzLangToggleHTML(lang)+
-'</header>'+
-'<div class="dz-page-hero">'+
-'<div class="dz-page-coin-wrap dz-page-anim" style="--dz-d:.04s"><img class="dz-page-coin is-lg" src="/public/dripzy-app-icon.png" alt="Dripzy" width="180" height="180" draggable="false"><span class="dz-page-coin-shadow is-lg" aria-hidden="true"></span></div>'+
-'<h1 class="dz-page-title is-about dz-page-anim" style="--dz-d:.08s">DRIPZY</h1>'+
-'<p class="dz-page-sub dz-page-anim" style="--dz-d:.12s">'+t.sub+'</p>'+
-'<div class="dz-cta-row dz-page-anim" style="--dz-d:.16s;margin-top:6px">'+
-'<button class="dz-btn-outline" id="about-home" type="button">'+t.ctaHome+'</button>'+
-'</div>'+
-'</div>'+
-'<section class="dz-card dz-page-anim" style="--dz-d:.20s" aria-labelledby="dz-ab-what">'+
-'<div class="dz-card-head" style="margin-bottom:8px"><h2 id="dz-ab-what">'+t.whatTitle+'</h2></div>'+
-t.whatParagraphs.map(p=>'<p>'+p+'</p>').join('')+
-'<div class="dz-card-callout">'+t.whatCallout+'</div>'+
-'<p style="margin-top:11px;font-weight:500;color:#27272a">'+t.whatClosing+'</p>'+
-'<div class="dz-brand-pills">'+t.brands.map(b=>'<span>'+b+'</span>').join('')+'</div>'+
-'</section>'+
+const aboutDetailSections=pt?'':(
 '<section class="dz-sec-block" aria-labelledby="dz-ab-how">'+
 '<h2 class="dz-sec-heading dz-page-anim" style="--dz-d:.24s" id="dz-ab-how">'+t.howTitle+'</h2>'+
 '<div class="dz-steps-list">'+
@@ -6818,7 +6820,32 @@ t.features.map((f,i)=>'<article class="dz-feat-card dz-page-anim" style="--dz-d:
 '<button class="dz-dev-btn" type="button" data-dev="bia">'+t.viewProfile+'</button>'+
 '</article>'+
 '</div>'+
+'</section>'
+);
+shell.innerHTML='<section class="dz-page dz-about" id="dz-about-scroller" data-lang="'+lang+'" aria-label="'+t.aria+'">'+
+'<div class="dz-page-bg" aria-hidden="true"></div>'+
+'<div class="dz-page-veil" aria-hidden="true"></div>'+
+'<div class="dz-page-wrap">'+
+'<header class="dz-page-topbar dz-page-anim" style="--dz-d:0s">'+
+'<button class="dz-back-btn" id="about-back" type="button" aria-label="'+t.back+'">'+backArrow+'<span>'+t.back+'</span></button>'+
+dzLangToggleHTML(lang)+
+'</header>'+
+'<div class="dz-page-hero">'+
+'<div class="dz-page-coin-wrap dz-page-anim" style="--dz-d:.04s"><img class="dz-page-coin is-lg" src="/public/dripzy-app-icon.png" alt="Dripzy" width="180" height="180" draggable="false"><span class="dz-page-coin-shadow is-lg" aria-hidden="true"></span></div>'+
+'<h1 class="dz-page-title is-about dz-page-anim" style="--dz-d:.08s">DRIPZY</h1>'+
+'<p class="dz-page-sub dz-page-anim" style="--dz-d:.12s">'+t.sub+'</p>'+
+'<div class="dz-cta-row dz-page-anim" style="--dz-d:.16s;margin-top:6px">'+
+'<button class="dz-btn-outline" id="about-home" type="button">'+t.ctaHome+'</button>'+
+'</div>'+
+'</div>'+
+'<section class="dz-card dz-page-anim" style="--dz-d:.20s" aria-labelledby="dz-ab-what">'+
+'<div class="dz-card-head" style="margin-bottom:8px"><h2 id="dz-ab-what">'+t.whatTitle+'</h2></div>'+
+t.whatParagraphs.map(p=>'<p>'+p+'</p>').join('')+
+(t.whatCallout?'<div class="dz-card-callout">'+t.whatCallout+'</div>':'')+
+(t.whatClosing?'<p style="margin-top:11px;font-weight:500;color:#27272a">'+t.whatClosing+'</p>':'')+
+(t.brands.length?'<div class="dz-brand-pills">'+t.brands.map(b=>'<span>'+b+'</span>').join('')+'</div>':'')+
 '</section>'+
+aboutDetailSections+
 '<footer class="dz-page-footer dz-page-anim" style="--dz-d:.69s">'+t.footer+'</footer>'+
 '</div></section>';
 document.querySelectorAll('.dz-dev-avatar-ring img').forEach((img,i)=>img.addEventListener('error',()=>{const fb=document.createElement('span');fb.className='dz-sheet-fallback';fb.textContent=i===0?'hz':'Bia';img.replaceWith(fb);},{once:true}));
